@@ -1,0 +1,4 @@
+Version	URL	Checksum	Default?
+2.19.9	https://artifacts.opensearch.org/releases/bundle/opensearch/2.19.9/opensearch-2.19.9-linux-x64.tar.gz	sha256:0a07337fce36a3f6eb28b8e5662c8324273123323c8ab512201f4e89aa0f1f1b	default
+2.19.8	https://artifacts.opensearch.org/releases/bundle/opensearch/2.19.8/opensearch-2.19.8-linux-x64.tar.gz	sha256:8650f23528d1bdb381488955792f428172186cf2e282603b1f842c618adc6171	
+2.19.7	https://artifacts.opensearch.org/releases/bundle/opensearch/2.19.7/opensearch-2.19.7-linux-x64.tar.gz	sha256:324f0f5c611d3e127dc75163319686b04081816e2f21dd36185f1eab0818cbdd	
