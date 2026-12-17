@@ -1,3 +1,0 @@
-#!/usr/bin/env bash
-
-OPENSEARCH_DASHBOARDS_DEFAULT_VERSION="2.19.5"
