@@ -155,24 +155,19 @@ cmn::step::start "Setting up"
 # OpenSearch Dashboards configuration ends up in
 # `/app/opensearch-dashboards/config/opensearch_dashboards.yml`
 # This file uses environment variables for settings users are allowed to tweak.
+# The `/app/.profile.d/050-opensearch-dashboards.sh` checks for required env
+# vars.
 #
 
-cmn::task::start "Copying configuration fragments"
+cmn::task::start "Copying configuration file"
 _conf="${buildpack_dir:?}/resources/conf/opensearch_dashboards.yml"
-cp -- "${_conf}" "${opensearch_dashboards_dir:?}/config/" 2>/dev/null
+cp -- "${_conf}" "${opensearch_dashboards_dir}/config/" 2>/dev/null
 cmn::task::finish
 
 cmn::task::start "Copying profile.d script"
 _script="${buildpack_dir:?}/resources/profile.d/050-opensearch-dashboards.sh"
 cp -- "${_script}" "${build_dir:?}/.profile.d/" 2>/dev/null
 cmn::task::finish
-
-# -----------------------------------------------------------------------------
-
-cmn::step::start "Building Environment"
-
-PATH="${PATH:+${PATH}:}${opensearch_dashboards_dir}/bin"
-export PATH
 
 # -----------------------------------------------------------------------------
 
