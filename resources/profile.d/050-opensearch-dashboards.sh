@@ -18,12 +18,15 @@ export PATH
 DASHBOARDS_LOGGING_VERBOSE="${DASHBOARD_LOGGING_VERBOSE:-false}"
 export DASHBOARDS_LOGGING_VERBOSE
 
+# Host:
 DASHBOARDS_HOST="${DASHBOARDS_HOST:-0.0.0.0}"
 export DASHBOARDS_HOST
 
+# Port:
 DASHBOARDS_PORT="${DASHBOARDS_PORT:-"${PORT:-}"}"
 export DASHBOARDS_PORT
 
+# OpenSearch database endpoint, username and password:
 if [[ -n "${OPENSEARCH_URL:-}" ]]; then
 	default_endpoint="${OPENSEARCH_URL}"
 
@@ -59,33 +62,15 @@ if [[ -n "${OPENSEARCH_URL:-}" ]]; then
 fi
 
 # Set mandatory env var to the user-provided value.
-# When unset or blank, try to fallback on the default values retrieved from
+# When unset or blank, try to fallback on the default values derived from
 # OPENSEARCH_URL
 OPENSEARCH_ENDPOINT="${OPENSEARCH_ENDPOINT:-"${default_endpoint:-}"}"
 OPENSEARCH_USERNAME="${OPENSEARCH_USERNAME:-"${default_username:-}"}"
 OPENSEARCH_PASSWORD="${OPENSEARCH_PASSWORD:-"${default_password:-}"}"
 
-#_missing=()
-#[[ -n "${OPENSEARCH_ENDPOINT}" ]] || _missing+=( OPENSEARCH_ENDPOINT )
-#[[ -n "${OPENSEARCH_USERNAME}" ]] || _missing+=( OPENSEARCH_USERNAME )
-#[[ -n "${OPENSEARCH_PASSWORD}" ]] || _missing+=( OPENSEARCH_PASSWORD )
-
-#if (( ${#_missing[@]} > 0 )); then
-#	{
-#		printf 'FATAL: Missing OpenSearch configuration:\n'
-#		printf '  - %s\n' "${_missing[@]}"
-#		printf '\nSet these variables explicitly, or provide an OPENSEARCH_URL\n'
-#		printf 'containing an endpoint, username, and password.\n'
-#	} >&2
-#	exit 12
-#fi
-
-#unset _missing
-
-#export OPENSEARCH_ENDPOINT
-#export OPENSEARCH_USERNAME
-#export OPENSEARCH_PASSWORD
-
 [[ -n "${OPENSEARCH_ENDPOINT}" ]] && export OPENSEARCH_ENDPOINT
 [[ -n "${OPENSEARCH_USERNAME}" ]] && export OPENSEARCH_USERNAME
 [[ -n "${OPENSEARCH_PASSWORD}" ]] && export OPENSEARCH_PASSWORD
+
+# If one of the above is still not set, OpenSearch Dashboards will fail to
+# start, which is what we want.
