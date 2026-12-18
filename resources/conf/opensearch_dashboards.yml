@@ -1,0 +1,41 @@
+---
+server:
+  host: "${DASHBOARDS_HOST}"
+  port: "${DASHBOARDS_PORT}"
+  ssl:
+    enabled: false
+
+opensearch:
+  hosts:
+    - "${OPENSEARCH_ENDPOINT}"
+  username: "${OPENSEARCH_USERNAME}"
+  password: "${OPENSEARCH_PASSWORD}"
+  ssl:
+    verificationMode: none
+  requestHeadersAllowlist:
+    - authorization
+    - securitytenant
+  logQueries: false
+
+opensearch_security:
+  cookie:
+    secure: true
+    isSameSite: "Lax"
+    password: "${DASHBOARDS_COOKIE_SECRET}"
+    ttl: 3600000
+  session:
+    ttl: 3600000
+    keepalive: false
+  multitenancy:
+    enabled: false
+    tenants:
+      preferred:
+        - Private
+        - Global
+  readonly_mode:
+    roles:
+      - kibana_read_only
+
+logging:
+  dest: stdout
+  verbose: "${DASHBOARDS_LOGGING_VERBOSE}"
