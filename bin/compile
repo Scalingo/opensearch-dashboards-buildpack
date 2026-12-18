@@ -145,7 +145,7 @@ mkdir --parents "${opensearch_dashboards_dir}"
 
 tar --extract --file="${cache_file}" \
 	--directory="${opensearch_dashboards_dir}" \
---strip-components=1 2>/dev/null
+	--strip-components=1 2>/dev/null
 cmn::task::finish
 
 # -----------------------------------------------------------------------------
