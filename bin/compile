@@ -13,7 +13,7 @@ cmn::main::start "${0}" "${1}" "${2}" "${3}"
 inventory="${buildpack_dir:?}/INVENTORY.tsv"
 
 # This statement won't fail even if cmn::inventory::get_default were to fail.
-version="${OPENSEARCH_DASHBOARDS_VERSION:-$( cmn::inventory::get_default "${inventory}" )}"
+version="${DASHBOARDS_VERSION:-${OPENSEARCH_DASHBOARDS_VERSION:-$( cmn::inventory::get_default "${inventory}" )}}"
 
 if [[ -z "${version}" ]]; then
 	cmn::main::fail 1 <<- EOM
@@ -22,8 +22,8 @@ if [[ -z "${version}" ]]; then
 		inventory file.
 
 		Please:
-		1. Set OPENSEARCH_DASHBOARDS_VERSION environment variable to the
-		   desired value, and try to redeploy. It should pass.
+		1. Set DASHBOARDS_VERSION environment variable to the desired value,
+		   and try to redeploy. It should pass.
 		2. Either reach out to our Support Team to let them know about this
 		   situation, or file an issue in the buildpack repository:
 		   https://github.com/Scalingo/opensearch-dashboards-buildpack/issues
