@@ -178,16 +178,20 @@ cmn::step::start "Building environment"
 # - At build time, because every deployment would reset it, and invalidate
 #   existing sessions at the same time.
 # - At run time, because it MUST be shared between all containers.
-if [[ -z "${DASHBOARDS_COOKIE_SECRET:-}" ]]; then
-	cmn::main::fail 10 <<- EOM
-		Your environment is missing DASHBOARDS_COOKIE_SECRET.
-		Setting this environment variable is mandatory for security purposes.
+#
+# It must also be at least 32 chars.
 
-		You can generate this secret using the following command:
+_cookie_secret="${DASHBOARDS_COOKIE_SECRET:-}"
+
+if (( ${#_cookie_secret} < 32 )); then
+	cmn::main::fail 10 <<- EOM
+		DASHBOARDS_COOKIE_SECRET must be set to a secret of at least 32 characters.
+
+		You can generate a suitable secret with:
 
 		  openssl rand -hex 32
 
-		Trigger a new deployment once your app environment is fixed.
+		Update your app environment and trigger a new deployment.
 		Aborting for now.
 	EOM
 fi
