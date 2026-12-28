@@ -11,7 +11,7 @@ opensearch:
   username: "${OPENSEARCH_USERNAME}"
   password: "${OPENSEARCH_PASSWORD}"
   ssl:
-    verificationMode: none
+    verificationMode: full
   requestHeadersAllowlist:
     - authorization
     - securitytenant
@@ -28,10 +28,6 @@ opensearch_security:
     keepalive: false
   multitenancy:
     enabled: false
-    tenants:
-      preferred:
-        - Private
-        - Global
   readonly_mode:
     roles:
       - kibana_read_only
