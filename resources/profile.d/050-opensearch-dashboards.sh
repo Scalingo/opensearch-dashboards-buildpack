@@ -26,15 +26,22 @@ export DASHBOARDS_HOST
 DASHBOARDS_PORT="${DASHBOARDS_PORT:-"${PORT:-}"}"
 export DASHBOARDS_PORT
 
-# OpenSearch database endpoint, username and password:
-if [[ -n "${OPENSEARCH_URL:-}" ]]; then
-	default_endpoint="${OPENSEARCH_URL}"
+# OpenSearch database endpoint, username and password.
+# OPENSEARCH_ENDPOINT must be set and not empty
+# OPENSEARCH_USERNAME and OPENSEARCH_PASSWORD must be set, but can be empty.
+# When one of these conditions is not met, fallback on OPENSEARCH_URL (if set)
+if [[ ( -z "${OPENSEARCH_ENDPOINT:-}" ||
+		! -v OPENSEARCH_USERNAME ||
+		! -v OPENSEARCH_PASSWORD ) &&
+		-n "${OPENSEARCH_URL}" ]]
+then
+	endpoint="${OPENSEARCH_URL}"
 
 	# Remove potentially present user:pass@ from URL
 	_regex='^([a-zA-Z][a-zA-Z0-9+.-]*://)[^/?#]*@(.*)$'
 
 	if [[ "${OPENSEARCH_URL}" =~ $_regex ]]; then
-		printf -v default_endpoint "%s%s" \
+		printf -v endpoint "%s%s" \
 			"${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}"
 	fi
 
@@ -53,24 +60,21 @@ if [[ -n "${OPENSEARCH_URL:-}" ]]; then
 	fi
 
 	# Split userinfo into username and password
-	default_username="${_userinfo%%:*}"
-	default_password=""
+	username="${_userinfo%%:*}"
+	password=""
 
 	if [[ "${_userinfo}" == *:* ]]; then
-		default_password="${_userinfo#*:}"
+		password="${_userinfo#*:}"
 	fi
+
+	OPENSEARCH_ENDPOINT="${endpoint}"
+	OPENSEARCH_USERNAME="${username}"
+	OPENSEARCH_PASSWORD="${password}"
 fi
 
-# Set mandatory env var to the user-provided value.
-# When unset or blank, try to fallback on the default values derived from
-# OPENSEARCH_URL
-OPENSEARCH_ENDPOINT="${OPENSEARCH_ENDPOINT:-"${default_endpoint:-}"}"
-OPENSEARCH_USERNAME="${OPENSEARCH_USERNAME:-"${default_username:-}"}"
-OPENSEARCH_PASSWORD="${OPENSEARCH_PASSWORD:-"${default_password:-}"}"
-
-[[ -n "${OPENSEARCH_ENDPOINT}" ]] && export OPENSEARCH_ENDPOINT
-[[ -n "${OPENSEARCH_USERNAME}" ]] && export OPENSEARCH_USERNAME
-[[ -n "${OPENSEARCH_PASSWORD}" ]] && export OPENSEARCH_PASSWORD
+export OPENSEARCH_ENDPOINT
+export OPENSEARCH_USERNAME
+export OPENSEARCH_PASSWORD
 
 # If one of the above is still not set, OpenSearch Dashboards will fail to
 # start, which is what we want.
