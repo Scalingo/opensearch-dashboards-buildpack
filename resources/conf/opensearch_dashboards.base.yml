@@ -34,4 +34,4 @@ opensearch_security:
 
 logging:
   dest: stdout
-  verbose: "${DASHBOARDS_LOGGING_VERBOSE}"
+  verbose: "${DASHBOARDS_LOG_VERBOSE}"

@@ -142,10 +142,13 @@ cmn::task::finish
 
 cmn::task::start "Extracting"
 mkdir --parents "${opensearch_dashboards_dir}"
-
+# We really don't want to override a user-provided opensearch_dashboards.yml
+# file, hence using `--exclude`
 tar --extract --file="${cache_file}" \
 	--directory="${opensearch_dashboards_dir}" \
-	--strip-components=1 2>/dev/null
+	--strip-components=1 \
+	--exclude='*/opensearch_dashboards.yml' \
+	2> /dev/null
 cmn::task::finish
 
 # -----------------------------------------------------------------------------
@@ -155,18 +158,19 @@ cmn::step::start "Setting up"
 # OpenSearch Dashboards configuration ends up in
 # `/app/opensearch-dashboards/config/opensearch_dashboards.yml`
 # This file uses environment variables for settings users are allowed to tweak.
-# The `/app/.profile.d/050-opensearch-dashboards.sh` checks for required env
-# vars.
+#
+# This file is assembled at runtime when necessary.
+# This means that environment changes only require a reboot.
 #
 
 cmn::task::start "Copying configuration file"
-_conf="${buildpack_dir:?}/resources/conf/opensearch_dashboards.yml"
-cp -- "${_conf}" "${opensearch_dashboards_dir}/config/" 2>/dev/null
+_conf="${buildpack_dir:?}/resources/conf/opensearch_dashboards.base.yml"
+cp -- "${_conf}" "${opensearch_dashboards_dir}/config/" 2> /dev/null
 cmn::task::finish
 
 cmn::task::start "Copying profile.d script"
 _script="${buildpack_dir:?}/resources/profile.d/050-opensearch-dashboards.sh"
-cp -- "${_script}" "${build_dir:?}/.profile.d/" 2>/dev/null
+cp -- "${_script}" "${build_dir:?}/.profile.d/" 2> /dev/null
 cmn::task::finish
 
 # -----------------------------------------------------------------------------
