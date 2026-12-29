@@ -3,5 +3,5 @@
 cat << EOF
 ---
 default_process_types:
-  web: /app/bin/opensearch-dashboards
+  web: /app/opensearch-dashboards/bin/opensearch-dashboards
 EOF
